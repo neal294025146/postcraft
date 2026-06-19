@@ -1,0 +1,7 @@
+﻿# Project files only - no binaries
+PortableGit/
+git-portable.exe
+git/
+git2/
+*.exe
+*.dll

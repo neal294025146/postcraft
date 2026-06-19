@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>PostCraft — Social Media Content Studio</title>
+ <meta name="description" content="Write better social media posts. PostCraft is a free tool for crafting, scoring, and managing content across Twitter, Instagram, LinkedIn, and more.">
+ <meta name="theme-color" content="#0C0C0F">
+ <meta property="og:title" content="PostCraft — Social Media Content Studio">
+ <meta property="og:description" content="Write, score, and manage your social media content. Free tool for creators and marketers.">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://postcraft.app">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="PostCraft — Social Media Content Studio">
+ <meta name="twitter:description" content="Write better social posts. Real-time scoring, drafts, templates, and hashtag management — all free.">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E\u270D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#" class="logo" data-view="editor">
+        <span class="logo-icon">&#9998;</span>
+        <span class="logo-text">PostCraft</span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="editor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Editor</span>
+      </button>
+      <button class="nav-item" data-view="drafts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Drafts</span>
+        <span class="badge" id="draftCount">0</span>
+      </button>
+      <button class="nav-item" data-view="templates">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Templates</span>
+      </button>
+      <button class="nav-item" data-view="hashtags">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+        <span>Hashtags</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="premium-btn" id="premiumBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Go Premium</span>
+      </button>
+    </div>
+  </aside>
+  <main class="main" id="mainContent">
+    <section class="view active" id="view-editor">
+      <div class="view-header">
+        <h1>Content Editor</h1>
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="editor-container">
+        <div class="editor-toolbar">
+          <div class="platform-selector">
+            <label>Platform</label>
+            <div class="segmented-control" id="platformSelect">
+              <button class="seg-btn active" data-platform="twitter">Twitter/X</button>
+              <button class="seg-btn" data-platform="instagram">Instagram</button>
+              <button class="seg-btn" data-platform="linkedin">LinkedIn</button>
+              <button class="seg-btn" data-platform="facebook">Facebook</button>
+              <button class="seg-btn" data-platform="tiktok">TikTok</button>
+              <button class="seg-btn" data-platform="threads">Threads</button>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost" id="clearBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear
+            </button>
+            <button class="btn btn-secondary" id="copyBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button class="btn btn-primary" id="saveDraftBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Draft
+            </button>
+          </div>
+        </div>
+        <div class="editor-main">
+          <div class="editor-area">
+            <textarea id="postContent" placeholder="Start writing your post here..." spellcheck="false"></textarea>
+            <div class="editor-stats" id="editorStats">
+              <span id="wordCount">0 words</span>
+              <span class="stat-divider">|</span>
+              <span id="charCount">0 chars</span>
+              <span class="stat-divider">|</span>
+              <span id="platformLimit">Limit: 280</span>
+              <span class="stat-divider">|</span>
+              <span id="sentenceCount">0 sentences</span>
+            </div>
+          </div>
+          <aside class="score-panel" id="scorePanel">
+            <div class="score-header">
+              <h3>Content Score</h3>
+              <div class="score-circle" id="scoreCircle">
+                <span class="score-value" id="scoreValue">—</span>
+                <span class="score-label">/10</span>
+              </div>
+            </div>
+            <div class="score-factors" id="scoreFactors">
+              <div class="factor">
+                <div class="factor-header">
+                  <span class="factor-name">Length</span>
+                  <span class="factor-score" id="factorLength">0/10</span>
+                </div>
+                <div class="factor-bar"><div class="factor-fill" id="fillLength" style="width:0%"></div></div>
+              </div>
+              <div class="factor">
+                <div class="factor-header">
+                  <span class="factor-name">Hashtags</span>
+                  <span class="factor-score" id="factorHashtags">0/10</span>
+                </div>
+                <div class="factor-bar"><div class="factor-fill" id="fillHashtags" style="width:0%"></div></div>
+              </div>
+              <div class="factor">
+                <div class="factor-header">
+                  <span class="factor-name">Readability</span>
+                  <span class="factor-score" id="factorReadability">0/10</span>
+                </div>
+                <div class="factor-bar"><div class="factor-fill" id="fillReadability" style="width:0%"></div></div>
+              </div>
+              <div class="factor">
+                <div class="factor-header">
+                  <span class="factor-name">Emoji Usage</span>
+                  <span class="factor-score" id="factorEmoji">0/10</span>
+                </div>
+                <div class="factor-bar"><div class="factor-fill" id="fillEmoji" style="width:0%"></div></div>
+              </div>
+              <div class="factor">
+                <div class="factor-header">
+                  <span class="factor-name">CTA</span>
+                  <span class="factor-score" id="factorCTA">0/10</span>
+                </div>
+                <div class="factor-bar"><div class="factor-fill" id="fillCTA" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="score-tips" id="scoreTips">
+              <p class="tip-title">Tips</p>
+              <ul id="tipList"></ul>
+            </div>
+          </aside>
+        </div>
+        <div class="editor-preview">
+          <h3>Preview</h3>
+          <div class="preview-card" id="previewCard">
+            <div class="preview-platform-icon" id="previewPlatformIcon">&#120143;</div>
+            <div class="preview-content" id="previewContent">
+              <p class="preview-placeholder">Your post preview will appear here...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-drafts">
+      <div class="view-header">
+        <h1>Your Drafts</h1>
+        <div class="header-actions">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="draftSearch" placeholder="Search drafts...">
+          </div>
+          <button class="btn btn-ghost" id="exportDraftsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+      <div class="drafts-grid" id="draftsGrid">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <h3>No drafts yet</h3>
+          <p>Save your first draft from the editor.</p>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-templates">
+      <div class="view-header">
+        <h1>Templates</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="addTemplateBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Template
+          </button>
+        </div>
+      </div>
+      <div class="templates-categories" id="templateCategories">
+        <div class="category-tabs">
+          <button class="cat-tab active" data-cat="all">All</button>
+          <button class="cat-tab" data-cat="promotional">Promotional</button>
+          <button class="cat-tab" data-cat="educational">Educational</button>
+          <button class="cat-tab" data-cat="engagement">Engagement</button>
+          <button class="cat-tab" data-cat="storytelling">Storytelling</button>
+          <button class="cat-tab" data-cat="custom">Custom</button>
+        </div>
+      </div>
+      <div class="templates-grid" id="templatesGrid">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <h3>Loading templates...</h3>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-hashtags">
+      <div class="view-header">
+        <h1>Hashtag Library</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="addHashtagGroupBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Group
+          </button>
+        </div>
+      </div>
+      <div class="hashtag-groups" id="hashtagGroups">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          <h3>No hashtag groups yet</h3>
+          <p>Create groups to organize hashtags by topic.</p>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-settings">
+      <div class="view-header">
+        <h1>Settings</h1>
+      </div>
+      <div class="settings-content">
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Upgrade to Premium</h3>
+            <span class="badge badge-pro">$9.99</span>
+          </div>
+          <p class="settings-card-desc">Unlock unlimited drafts, advanced analytics, custom templates, data export, and more.</p>
+          <button class="btn btn-primary" id="upgradeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Get Premium — $9.99 Lifetime
+          </button>
+        </div>
+        <div class="settings-card">
+          <h3>License Key</h3>
+          <p class="settings-card-desc">Enter your premium license key to unlock advanced features.</p>
+          <div class="license-input">
+            <input type="text" id="licenseKey" placeholder="XXXX-XXXX-XXXX-XXXX">
+            <button class="btn btn-secondary" id="activateBtn">Activate</button>
+          </div>
+          <p class="license-status" id="licenseStatus"></p>
+        </div>
+        <div class="settings-card">
+          <h3>Data Management</h3>
+          <p class="settings-card-desc">Export or import your PostCraft data.</p>
+          <div class="settings-actions">
+            <button class="btn btn-secondary" id="importDataBtn">Import Data</button>
+            <button class="btn btn-secondary" id="exportDataBtn">Export Data</button>
+            <button class="btn btn-danger" id="clearDataBtn">Clear All Data</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json" style="display:none">
+        </div>
+        <div class="settings-card">
+          <h3>About PostCraft</h3>
+          <p class="settings-card-desc">PostCraft is a social media content creation studio. Version 1.0. Built for creators who care about their craft.</p>
+          <p class="settings-card-desc">Data is stored locally in your browser. No data is sent to any server.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <h2 id="modalTitle">Modal</h2>
+      <button class="icon-btn" id="modalCloseBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="script.js"></script>
+</body>
+</html>
